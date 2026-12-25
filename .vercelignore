@@ -1,0 +1,11 @@
+# Keep unused local design assets out of deployments.
+blinkit.jpg
+router.jpg
+mumbai-coast.png
+mumbai.png
+handwritten.woff2
+handwritten-license.txt
+.env*
+portfolio-source.zip
+landscape.js
+mumbai-green-ground.png
