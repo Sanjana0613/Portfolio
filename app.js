@@ -19,15 +19,22 @@ function getSavedTheme() {
 function setTheme(theme) {
   const isDark = theme === "dark";
   root.dataset.theme = theme;
+  if (isDark && !scene.querySelector(".stars")) createStars();
 
   document.querySelectorAll(".router .cover img").forEach((image,index) => {
     image.src = (isDark ? "white-fleet" : "fleet") + index + ".jpg";
   });
   scheduleMotion();
   themeButton.setAttribute("aria-label", isDark ? "Switch to light mode" : "Switch to dark mode");
+  themeButton.title = themeButton.getAttribute("aria-label");
 }
 
-
+// Other tabs and the embedded portfolio preview share this preference.
+window.addEventListener("storage", event => {
+  if (event.key === "sanjana-theme" || event.key === null) {
+    setTheme(getSavedTheme() === "dark" ? "dark" : "light");
+  }
+});
 
 themeButton.addEventListener("click", () => {
   const theme = root.dataset.theme === "dark" ? "light" : "dark";
@@ -58,6 +65,23 @@ document.addEventListener("keydown", (event) => {
 });
 
 const scene = document.querySelector(".scene");
+function createStars() {
+  const sky = document.createElement("div");
+  sky.className = "stars";
+  for (let i = 0; i < 170; i++) {
+    const star = document.createElement("i");
+    const x = Math.random();
+    const y = Math.random();
+    // Leave room for the title and the higher ridge on the right.
+    if (y > .79 && x > .83 || y > .28 && x > .26 && x < .74 && i % 3) continue;
+    star.style.left = x * 100 + "%";
+    star.style.top = y * 100 + "%";
+    star.style.opacity = .35 + Math.random() * .65;
+    star.style.animationDelay = -Math.random() * 6 + "s";
+    sky.append(star);
+  }
+  scene.prepend(sky);
+}
 const hero = document.querySelector(".hero");
 const eyes = document.querySelector(".eyes");
 const navLinks = [...navigation.querySelectorAll("a")];
@@ -75,10 +99,10 @@ function renderMotion() {
     ? sections.at(-1) : sections.findLast(section => section.getBoundingClientRect().top <= 120);
   const progress = Math.min(1, Math.max(0, scrollY / hero.offsetHeight));
   const darkContent = root.dataset.theme === "dark";
-  const color = darkContent && progress >= .98 ? "#000000" : "#cbe7ff";
+  const color = darkContent ? (progress >= .98 ? "#000000" : "#080b1c") : "#cbe7ff";
   if (themeColor.content !== color) themeColor.content = color;
-  scene.style.opacity = darkContent ? 1 : 1 - progress * .86;
-  scene.style.transform = darkContent ? "translateY(" + (-progress * hero.offsetHeight) + "px)" : reducedMotion.matches ? "" : "scale(" + (1 + progress * .03) + ")";
+  scene.style.opacity = 1 - progress * (darkContent ? 1 : .86);
+  scene.style.transform = reducedMotion.matches ? "" : "scale(" + (1 + progress * .03) + ")";
   document.querySelector(".site-header").classList.toggle("scrolled", scrollY > 24);
   for (const link of navLinks) {
     if (link.hash === "#" + (visibleSection?.id === "certifications" ? "projects" : visibleSection?.id)) link.setAttribute("aria-current", "location");

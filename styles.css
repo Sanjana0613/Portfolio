@@ -14,6 +14,7 @@ button{background:none;border:none;padding:0}
 .icon-library,.menu-button,.sun,[data-theme=dark] .moon{display:none}
 .icon{width:19px;height:19px;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;fill:none}
 [data-theme=dark] .sun{display:block}
+[data-theme=dark] .theme-button{background:#111;color:#fff;border-radius:50%}
 .skip{position:fixed;top:-100px;background:var(--solid);z-index:20}
 .skip:focus{top:0}
 .site-header,.site-nav,.header-actions,.resume-button,.button,.hero-buttons,.bio,.project-actions,.tags,.role-meta,.credential-head,.contact-actions,.footer,.chrome,.contact{display:flex;align-items:center;gap:14px}
@@ -367,3 +368,40 @@ iframe{width:1360px;height:820px;transform-origin:0 0;transform:scale(var(--zoom
 #contact #send-info a{color:var(--blue);text-decoration:underline}
 
 @media screen{.skills-grid .tags span{background:#102f59;color:#fff}}
+
+/* Night sky over the same valley and moving clouds. */
+@media screen {
+ [data-theme=dark] body{background:#000}
+ [data-theme=dark] .scene{
+   --night:linear-gradient(#0c0c21,#252349 47%,#825e9c 70%,#395885 85%,#1a3051);
+   background-image:var(--night),url(valley.png);
+   background-blend-mode:multiply;
+ }
+ [data-theme=dark] .scene:before{background:linear-gradient(#060818,#161639 36%,transparent 55%)}
+ [data-theme=dark] .cloud{filter:url(#sky-key) brightness(.48) sepia(.35) hue-rotate(195deg) saturate(2);opacity:.69}
+ .stars{display:none}
+ [data-theme=dark] .stars{display:block;position:absolute;inset:0 0 34%;pointer-events:none}
+ .stars i{position:absolute;width:1px;height:1px;background:#fff;box-shadow:0 0 2px #bbdfff}
+ .stars i:nth-child(3n){width:2px;height:2px;background:#e2efff;box-shadow:0 0 5px #a0d7ff}
+ .stars i:nth-child(11n){width:2px;height:2px;background:#fff3cf;box-shadow:0 0 9px #ffe4b4}
+ .stars i:nth-child(11n):before,.stars i:nth-child(11n):after{content:"";position:absolute;inset:-3px 0;background:inherit}
+ .stars i:nth-child(11n):after{transform:rotate(90deg)}
+ [data-theme=dark] :is(.site-header,.hero){--solid:#10121f;--ink:#f9f8ff;--blue:#b7e9ff;color:var(--ink)}
+ .site-header,.site-header :is(a,button){transition-property:transform,box-shadow}
+ [data-theme=dark] .site-header{--paper:#10121f;border-color:#717696;box-shadow:3px 4px #030408}
+ [data-theme=dark] .theme-button{color:#ffdf90}
+ [data-theme=dark] .greeting{color:#9ce8db}
+ [data-theme=dark] .hero-main{text-shadow:0 2px 4px #090b20}
+ [data-theme=dark] :is(.hero-buttons .button,.resume-button){border-color:#939aba;box-shadow:2px 3px #040613;text-shadow:none}
+ [data-theme=dark] .hero-buttons .primary{background:#b7e9ff;color:#10121f;border-color:#b7e9ff}
+}
+@media (prefers-reduced-motion:no-preference){
+ .stars i:nth-child(3n),.stars i:nth-child(11n){animation:twinkle 3s ease-in-out infinite alternate}
+}
+@keyframes twinkle{to{opacity:.23}}
+@media (max-aspect-ratio:4/5){
+ [data-theme=dark] .scene{background:linear-gradient(#060818,#191a42 56%,#564873 80%)}
+ [data-theme=dark] .scene:after{background-image:var(--night),url(valley.png);background-blend-mode:multiply}
+ [data-theme=dark] .stars{bottom:26%}
+ .stars i:nth-child(even){display:none}
+}
