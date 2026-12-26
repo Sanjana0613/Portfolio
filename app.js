@@ -19,7 +19,6 @@ function getSavedTheme() {
 function setTheme(theme) {
   const isDark = theme === "dark";
   root.dataset.theme = theme;
-  if (isDark && !scene.querySelector(".stars")) createStars();
 
   document.querySelectorAll(".router .cover img").forEach((image,index) => {
     image.src = (isDark ? "white-fleet" : "fleet") + index + ".jpg";
@@ -80,8 +79,9 @@ function createStars() {
     star.style.animationDelay = -Math.random() * 6 + "s";
     sky.append(star);
   }
-  scene.prepend(sky);
+  scene.querySelector(".night").prepend(sky);
 }
+createStars();
 const hero = document.querySelector(".hero");
 const eyes = document.querySelector(".eyes");
 const navLinks = [...navigation.querySelectorAll("a")];
@@ -99,7 +99,7 @@ function renderMotion() {
     ? sections.at(-1) : sections.findLast(section => section.getBoundingClientRect().top <= 120);
   const progress = Math.min(1, Math.max(0, scrollY / hero.offsetHeight));
   const darkContent = root.dataset.theme === "dark";
-  const color = darkContent ? (progress >= .98 ? "#000000" : "#080b1c") : "#cbe7ff";
+  const color = darkContent ? (progress >= .98 ? "#07152e" : "#080b1c") : "#cbe7ff";
   if (themeColor.content !== color) themeColor.content = color;
   scene.style.opacity = 1 - progress * (darkContent ? 1 : .86);
   scene.style.transform = reducedMotion.matches ? "" : "scale(" + (1 + progress * .03) + ")";

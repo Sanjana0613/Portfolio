@@ -4,8 +4,8 @@
 @font-face{font-family:Fredoka;src:url(fredoka.woff2);font-weight:300 700;font-display:swap}
 *{box-sizing:border-box}
 :root{--ink:#182334;--blue:#305899;--paper:#faf7eb;--glass:#ffffffb8;--edge:#21488624;--soft:#444e56;--solid:#fffcf1;scroll-behavior:smooth;scroll-padding-top:78px}
-/* Let the fixed landscape fade into the black body as About scrolls into view. */
-[data-theme=dark] :is(.content,.page-end){color:var(--ink);--ink:#fafafa;--paper:#000;--soft:#d1d1d1;--glass:#141414ed;--edge:#ffffff35;--blue:#c7e994;--solid:#111;color-scheme:dark}
+/* Let the fixed landscape fade into the page as About scrolls into view. */
+[data-theme=dark] :is(.content,.page-end){color:var(--ink);--ink:#fafafa;--paper:#07152e;--soft:#d2dcee;--glass:#102443ed;--edge:#ffffff35;--blue:#c7e994;--solid:#0b1e3c;color-scheme:dark}
 body,h1,h2,h3,p,dl,dd{margin:0}
 body{background:var(--paper);color:var(--ink);font:500 16px/1.65 Manrope,Arial,sans-serif}
 .scene{position:fixed;top:0;left:0;width:100%;height:100%;z-index:-1;background:#80c5ff url(valley.png) center bottom/100% 100% no-repeat;will-change:opacity,transform}
@@ -226,9 +226,9 @@ iframe{width:1360px;height:820px;transform-origin:0 0;transform:scale(var(--zoom
  .hero{padding-bottom:calc(22svh + .7cm + 3px)}
  .bio{margin-top:4px}
  .scene{background:linear-gradient(#72bdff,#80c6ff 58%,#badfff)}
- .scene:after{content:"";position:absolute;inset:0;background:url(valley.png) no-repeat}
+ .scene:after,.night:after{content:"";position:absolute;inset:0;background:url(valley.png) no-repeat}
  .scene:before{display:none}
- .scene:after{background-position:11% bottom;background-size:155% clamp(85vw,60%,78%);mask-image:linear-gradient(to top,#000 31%,transparent 38%)}
+ .scene:after,.night:after{background-position:11% bottom;background-size:155% clamp(85vw,60%,78%);mask-image:linear-gradient(to top,#000 31%,transparent 38%)}
 }
 .greeting{display:block;color:#004b49;font:650 min(3.75vw,5.5svh,62px)/1.05 Fredoka,sans-serif;letter-spacing:.018em;word-spacing:.08em;white-space:nowrap}
 .greeting .initial{font-size:1.26em}
@@ -372,16 +372,19 @@ iframe{width:1360px;height:820px;transform-origin:0 0;transform:scale(var(--zoom
 
 /* Night sky over the same valley and moving clouds. */
 @media screen {
- [data-theme=dark] body{background:#000}
- [data-theme=dark] .scene{
+ [data-theme=dark] body{background:#07152e}
+ .night{
+   position:absolute;inset:0;z-index:1;opacity:0;visibility:hidden;
+   background-position:inherit;background-size:inherit;background-repeat:no-repeat;
    --night:linear-gradient(#0c0c21,#252349 47%,#825e9c 70%,#395885 85%,#1a3051);
    background-image:var(--night),url(valley.png);
    background-blend-mode:multiply;
  }
- [data-theme=dark] .scene:before{background:linear-gradient(#060818,#161639 36%,transparent 55%)}
- [data-theme=dark] .cloud{filter:url(#sky-key) brightness(.48) sepia(.35) hue-rotate(195deg) saturate(2);opacity:.69}
- .stars{display:none}
- [data-theme=dark] .stars{display:block;position:absolute;inset:0 0 34%;pointer-events:none}
+ [data-theme=dark] .night{opacity:1;visibility:visible}
+ .night:before{content:"";position:absolute;inset:0;background:linear-gradient(#060818,#161639 36%,transparent 55%)}
+ .night .cloud{filter:url(#sky-key) brightness(.48) sepia(.35) hue-rotate(195deg) saturate(2);opacity:.69}
+ .stars{position:absolute;inset:0 0 34%;pointer-events:none;opacity:0}
+ [data-theme=dark] .stars{opacity:1}
  .stars i{position:absolute;width:1px;height:1px;background:#fff;box-shadow:0 0 2px #bbdfff}
  .stars i:nth-child(3n){width:2px;height:2px;background:#e2efff;box-shadow:0 0 5px #a0d7ff}
  .stars i:nth-child(11n){width:2px;height:2px;background:#fff3cf;box-shadow:0 0 9px #ffe4b4}
@@ -393,16 +396,27 @@ iframe{width:1360px;height:820px;transform-origin:0 0;transform:scale(var(--zoom
  [data-theme=dark] .theme-button{color:#ffdf90}
  [data-theme=dark] .greeting{color:#9ce8db}
  [data-theme=dark] .hero-main{text-shadow:0 2px 4px #090b20}
+ .hero-buttons .button:not(.primary){color:var(--ink)}
  [data-theme=dark] :is(.hero-buttons .button,.resume-button){border-color:#939aba;box-shadow:2px 3px #040613;text-shadow:none}
  [data-theme=dark] .hero-buttons .primary{background:#b7e9ff;color:#10121f;border-color:#b7e9ff}
 }
 @media (prefers-reduced-motion:no-preference){
+ .night{transition:opacity 1.6s ease-in-out,visibility 0s 1.6s}
+ [data-theme=dark] .night{transition-delay:0s}
+ .stars{transition:opacity .8s ease-out}
+ [data-theme=dark] .stars{transition:opacity 1.3s ease-in-out .55s}
+ body{transition:background-color .8s ease-in-out}
+ .hero,.greeting,.hero-main{transition:color .4s ease .55s,text-shadow .4s ease .55s}
+ .bio .ask-link{transition:color .4s ease .55s}
+ .site-header{transition:background-color .45s,color .45s,border-color .45s,box-shadow .45s}
+ .content,.page-end,.about-card,.experience-card,.project-card,.skills-grid article,.project-body p,dd{transition:background-color .65s,color .65s,border-color .65s}
  .stars i:nth-child(3n),.stars i:nth-child(11n){animation:twinkle 3s ease-in-out infinite alternate}
 }
 @keyframes twinkle{to{opacity:.23}}
 @media (max-aspect-ratio:4/5){
- [data-theme=dark] .scene{background:linear-gradient(#060818,#191a42 56%,#564873 80%)}
- [data-theme=dark] .scene:after{background-image:var(--night),url(valley.png);background-blend-mode:multiply}
- [data-theme=dark] .stars{bottom:26%}
+ .night{background:linear-gradient(#060818,#191a42 56%,#564873 80%)}
+ .night:before{display:none}
+ .night:after{background-image:var(--night),url(valley.png);background-blend-mode:multiply}
+ .stars{bottom:26%}
  .stars i:nth-child(even){display:none}
 }
