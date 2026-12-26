@@ -4,7 +4,8 @@
 @font-face{font-family:Fredoka;src:url(fredoka.woff2);font-weight:300 700;font-display:swap}
 *{box-sizing:border-box}
 :root{--ink:#182334;--blue:#305899;--paper:#faf7eb;--glass:#ffffffb8;--edge:#21488624;--soft:#444e56;--solid:#fffcf1;scroll-behavior:smooth;scroll-padding-top:78px}
-[data-theme=dark] :is(.content,.page-end){color:var(--ink);background:#000;--ink:#fafafa;--paper:#000;--soft:#d1d1d1;--glass:#141414ed;--edge:#ffffff35;--blue:#c7e994;--solid:#111;color-scheme:dark}
+/* Let the fixed landscape fade into the black body as About scrolls into view. */
+[data-theme=dark] :is(.content,.page-end){color:var(--ink);--ink:#fafafa;--paper:#000;--soft:#d1d1d1;--glass:#141414ed;--edge:#ffffff35;--blue:#c7e994;--solid:#111;color-scheme:dark}
 body,h1,h2,h3,p,dl,dd{margin:0}
 body{background:var(--paper);color:var(--ink);font:500 16px/1.65 Manrope,Arial,sans-serif}
 .scene{position:fixed;top:0;left:0;width:100%;height:100%;z-index:-1;background:#80c5ff url(valley.png) center bottom/100% 100% no-repeat;will-change:opacity,transform}
