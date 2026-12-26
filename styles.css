@@ -5,7 +5,7 @@
 *{box-sizing:border-box}
 :root{--ink:#182334;--blue:#305899;--paper:#faf7eb;--glass:#ffffffb8;--edge:#21488624;--soft:#444e56;--solid:#fffcf1;scroll-behavior:smooth;scroll-padding-top:78px}
 /* Let the fixed landscape fade into the page as About scrolls into view. */
-[data-theme=dark] :is(.content,.page-end){color:var(--ink);--ink:#fafafa;--paper:#07152e;--soft:#d2dcee;--glass:#102443ed;--edge:#ffffff35;--blue:#c7e994;--solid:#0b1e3c;color-scheme:dark}
+[data-theme=dark] :is(.content,.page-end){color:var(--ink);--ink:#fafafa;--paper:#07152e;--soft:#d2dcee;--glass:#102443ed;--edge:#ffffff35;--blue:#c7e994;--solid:#0b1e3c;--card:#0e2348;color-scheme:dark}
 body,h1,h2,h3,p,dl,dd{margin:0}
 body{background:var(--paper);color:var(--ink);font:500 16px/1.65 Manrope,Arial,sans-serif}
 .scene{position:fixed;top:0;left:0;width:100%;height:100%;z-index:-1;background:#80c5ff url(valley.png) center bottom/100% 100% no-repeat;will-change:opacity,transform}
@@ -329,7 +329,7 @@ iframe{width:1360px;height:820px;transform-origin:0 0;transform:scale(var(--zoom
  #contact .send-row small{flex:1 1 145px}
  #contact .send-row button:disabled{opacity:.7;cursor:wait}
  #contact .ask-panel{background:linear-gradient(110deg,#b2deff47,#cce89944),var(--solid)}
- [data-theme=dark] #contact :is(.contact-form,.ask-panel){background:#000}
+ [data-theme=dark] #contact :is(.contact-form,.ask-panel){background:var(--card)}
  #contact .ask-heading{gap:16px}
  #contact .ask-heading h3{font:400 34px/.98 Jersey;letter-spacing:0}
  #contact .ask-heading p{font-size:13px;color:var(--soft);margin-top:4px}
@@ -372,8 +372,8 @@ iframe{width:1360px;height:820px;transform-origin:0 0;transform:scale(var(--zoom
 
 /* Night sky over the same valley and moving clouds. */
 @media screen {
- [data-theme=dark] body{background:#07152e}
- [data-theme=dark] :is(.about-card,.experience-card,.project-card,.skills-grid article,.credentials li){background:#000}
+ [data-theme=dark] body{background:#000}
+ [data-theme=dark] :is(.about-card,.experience-card,.project-card,.skills-grid article,.credentials li){background:var(--card)}
  .night{
    position:absolute;inset:0;z-index:1;opacity:0;visibility:hidden;
    background-position:inherit;background-size:inherit;background-repeat:no-repeat;

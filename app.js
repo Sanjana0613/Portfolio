@@ -99,9 +99,12 @@ function renderMotion() {
     ? sections.at(-1) : sections.findLast(section => section.getBoundingClientRect().top <= 120);
   const progress = Math.min(1, Math.max(0, scrollY / hero.offsetHeight));
   const darkContent = root.dataset.theme === "dark";
-  const color = darkContent ? (progress >= .98 ? "#07152e" : "#080b1c") : "#cbe7ff";
+  // Ease into black by the time About reaches its navigation offset.
+  const t = Math.min(1, progress / .85);
+  const fade = darkContent ? t * t * (3 - 2 * t) : progress * .86;
+  const color = darkContent ? (fade === 1 ? "#000000" : "#080b1c") : "#cbe7ff";
   if (themeColor.content !== color) themeColor.content = color;
-  scene.style.opacity = 1 - progress * (darkContent ? 1 : .86);
+  scene.style.opacity = 1 - fade;
   scene.style.transform = reducedMotion.matches ? "" : "scale(" + (1 + progress * .03) + ")";
   document.querySelector(".site-header").classList.toggle("scrolled", scrollY > 24);
   for (const link of navLinks) {
