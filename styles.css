@@ -393,7 +393,7 @@ iframe{width:1360px;height:820px;transform-origin:0 0;transform:scale(var(--zoom
  .stars i:nth-child(11n):after{transform:rotate(90deg)}
  [data-theme=dark] :is(.site-header,.hero){--solid:#10121f;--ink:#f9f8ff;--blue:#b7e9ff;color:var(--ink)}
  .site-header,.site-header :is(a,button){transition-property:transform,box-shadow}
- [data-theme=dark] .site-header{--solid:#000;--paper:#000;border-color:#717696;box-shadow:3px 4px #030408}
+ [data-theme=dark] .site-header{--solid:#000;--paper:#000;background:#000;border-color:#262626;box-shadow:3px 4px #000}
  [data-theme=dark] .theme-button{color:#ffdf90}
  [data-theme=dark] .greeting{color:#9ce8db}
  [data-theme=dark] .hero-main{text-shadow:0 2px 4px #090b20}
