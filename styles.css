@@ -427,14 +427,5 @@ iframe{width:1360px;height:820px;transform-origin:0 0;transform:scale(var(--zoom
 }
 @media screen{
  .skills-grid .tags span{max-width:100%;overflow-wrap:anywhere}
- #contact #chat-intro h4{font-size:19px;margin:22px 0 14px;color:var(--ink)}
- .visitor-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
- .visitor-fields small{font-weight:500}
- #contact :is(#sharing-note,#chat-mode){font-size:14px;line-height:1.6;color:var(--soft);margin:16px 0;overflow-wrap:anywhere}
- .visitor-actions{display:flex;flex-wrap:wrap;gap:14px}
  #message-form{scroll-margin-top:28px}
-}
-@media screen and (max-width:600px){
- .visitor-fields{grid-template-columns:1fr}
- .visitor-actions .button{width:100%}
 }

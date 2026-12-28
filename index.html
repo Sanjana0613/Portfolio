@@ -247,20 +247,6 @@
             <div><h3 id="ask-title">Ask Sanjana AI</h3><p>Ask about my skills, projects or experience.</p></div>
             <button type="button" id="clear-chat" hidden>End chat</button>
           </div>
-          <form id="chat-intro" autocomplete="on">
-            <h4>Hey there! What should I call you?</h4>
-            <div class="visitor-fields">
-              <label>Your name<input id="visitor-name" autocomplete="given-name" maxlength="60" placeholder="First name or nickname" required></label>
-              <label>Email <small>(optional)</small><input id="visitor-email" type="email" autocomplete="email" maxlength="254" placeholder="For a possible follow-up"></label>
-            </div>
-            <p id="sharing-note">If you share, Sanjana can review your name, optional email and each question you submit. Shared entries are stored privately for 30 days. Private chat stays in this browser. Site visits are counted anonymously.</p>
-            <div class="visitor-actions">
-              <button type="submit" aria-describedby="sharing-note" class="button primary">Share &amp; start chat</button>
-              <button id="private-chat" type="button" class="button outline">Continue privately</button>
-            </div>
-          </form>
-          <div id="chat-tools" hidden>
-          <p id="chat-mode" role="status"></p>
           <div id="answers" role="log" aria-label="Conversation with Sanjana’s assistant" aria-live="polite" tabindex="0" hidden></div>
           <div class="ask-prompts">
             <button type="button">What did you build for campus Wi-Fi?</button>
@@ -268,7 +254,6 @@
             <button type="button">Where do you study?</button>
           </div>
           <form id="ask-form"><input id="question" required maxlength="360" aria-label="Ask a question about Sanjana" placeholder="Ask about my work…"><button type="submit" aria-label="Ask question"><svg class="icon"><use href="#i-arrow"></use></svg></button></form>
-          </div>
         </div>
         <script src="contact.js" defer></script>
       </section>

@@ -89,7 +89,7 @@
     linkedin: ["You can find Sanjana’s professional profile on LinkedIn.", "https://www.linkedin.com/in/sanjana-maity-0611s2005/", "View LinkedIn"],
     contact: ["You can reach Sanjana through the message form. Use it for questions that need her reply.", "#message-form", "Send me a message"],
     personal: ["I can’t share personal details, contact information or academic scores here. Please ask Sanjana directly.", "#message-form", "Send me a message"],
-    privacy: ["Private chats stay in this browser. In shared chats, Sanjana can review your submitted questions, name and optional email for 30 days. End chat clears the screen and stops further sharing."],
+    privacy: ["The assistant matches questions to prepared answers without sending them to Sanjana. Use the message form to reach her directly.", "#message-form", "Send me a message"],
     direct: ["Only Sanjana can confirm that. Please use the message form to discuss salary, relocation, joining dates or other terms.", "#message-form", "Send me a message"],
     unknown: ["I don’t have verified information about that. Please ask Sanjana directly.", "#message-form", "Send me a message"]
   };
@@ -210,54 +210,9 @@
   window.addEventListener("scroll", scheduleGaze, {passive:true});
   motion.addEventListener("change", scheduleGaze);
 
-  const intro = find("#chat-intro");
-  const tools = find("#chat-tools");
-  const mode = find("#chat-mode");
-  const visitorName = find("#visitor-name");
-  const visitorEmail = find("#visitor-email");
-  let session = null;
-
-  function startChat(share) {
-    if (share && !visitorName.value.trim()) {
-      visitorName.setCustomValidity("Enter a name or choose private chat.");
-      visitorName.reportValidity();
-      return;
-    }
-    const online = location.protocol === "https:" && location.hostname === "sanjanamaity.vercel.app";
-    session = share && online ? {
-      id: crypto.randomUUID(), name: visitorName.value.trim(), email: visitorEmail.value.trim(), count: 0
-    } : null;
-    intro.reset();
-    intro.hidden = true;
-    tools.hidden = clear.hidden = false;
-    mode.textContent = session
-      ? "Hi, "+session.name+"! Your submitted questions will be shared with Sanjana."
-      : "Private chat · Your questions stay in this browser.";
-    input.focus({preventScroll:true});
-    tools.scrollIntoView({block:"nearest"});
-  }
-  visitorName.addEventListener("input",()=>visitorName.setCustomValidity(""));
-  intro.addEventListener("submit",event=>{event.preventDefault(); startChat(true)});
-  find("#private-chat").addEventListener("click",()=>startChat(false));
-
-  async function shareQuestion(current,question) {
-    const {id,name,email} = current;
-    try {
-      const response = await fetch("/api/question",{
-        method:"POST", headers:{"Content-Type":"application/json"},
-        body:JSON.stringify({id,name,email,question,sequence:++current.count,consent:true}),
-        keepalive:true, signal:AbortSignal.timeout(18000)
-      });
-      if (!response.ok || !(await response.json()).saved) throw new Error();
-    } catch {
-      if (current===session) mode.textContent="Sharing is on, but delivery of a question couldn’t be confirmed. Use the message form for a direct inquiry.";
-    }
-  }
-
   function ask(value) {
     const question=value.trim();
-    if(!question || tools.hidden) return;
-    if(session) shareQuestion(session,question);
+    if(!question) return;
     const [answer,url,caption]=respond(question);
     const visitor=document.createElement("p");
     visitor.className="visitor";
@@ -294,13 +249,7 @@
     chat.replaceChildren();
     chat.hidden=clear.hidden=true;
     input.value="";
-    session=null;
-    mode.textContent="";
-    tools.hidden=true;
-    intro.hidden=false;
-    intro.reset();
-    visitorName.setCustomValidity("");
-    visitorName.focus({preventScroll:true});
+    input.focus({preventScroll:true});
     scheduleGaze();
   });
 })();
