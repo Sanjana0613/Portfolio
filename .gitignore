@@ -1,5 +1,6 @@
 .vercel
 .env*
+node_modules/
 portfolio-source.zip
 blinkit.jpg
 router.jpg

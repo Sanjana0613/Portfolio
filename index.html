@@ -15,6 +15,16 @@
   <link rel="stylesheet" href="styles.css">
   <link rel="preload" href="fredoka.woff2" as="font" crossorigin>
   <script src="app.js" defer></script>
+  <script>
+    if (window.self === window.top && location.hostname === "sanjanamaity.vercel.app") {
+      window.va = function () { (window.vaq = window.vaq || []).push(arguments); };
+      window.va("beforeSend", event => ({...event, url: location.origin + location.pathname}));
+      const analytics = document.createElement("script");
+      analytics.src = "/_vercel/insights/script.js";
+      analytics.defer = true;
+      document.head.append(analytics);
+    }
+  </script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -81,7 +91,7 @@
         <div class="section-header"><h2 id="about-title">About me</h2></div>
         <div class="about-card">
           <p>I enjoy working with people as much as I enjoy working with data. I’m often the person who brings a team together, keeps track of the details and follows through on commitments. When I take on something unfamiliar, I ask questions, learn from the people around me and adapt as the work evolves. That’s what draws me to roles that combine data analysis with day-to-day operations.</p>
-          <dl><dt>Education</dt><dd>B.E. in Electronics &amp; Telecommunication<br>Thakur College of Engineering and Technology<br><span>2023–2027</span></dd><dt>Location</dt><dd>Mumbai, Maharashtra, India</dd></dl>
+          <dl><dt>Education</dt><dd>Bachelor of Engineering in Electronics &amp; Telecommunication<br>Thakur College of Engineering and Technology<br><span>2023–2027</span></dd><dt>Location</dt><dd>Mumbai, Maharashtra, India</dd></dl>
         </div>
       </section>
 
@@ -91,13 +101,13 @@
           <article class="experience-card">
             <span class="role-icon"><svg class="icon"><use href="#i-brief"></use></svg></span>
             <div class="role-content">
-              <p class="role-meta"><span>Paid internship · Remote</span><span class="role-dates"><time datetime="2026-09">September 2026</time>–Present</span></p>
-              <h3>Member of Operational Staff</h3><p class="company">Caudal AI</p>
+              <p class="role-meta"><span>Paid internship · Remote</span><span class="role-dates"><time datetime="2026-09">September 2026</time>–<time datetime="2026-12">December 2026</time></span></p>
+              <h3>Operations Intern</h3><p class="company">Caudal AI</p>
               <ul>
-                <li>Research and source contributors whose skills match the needs of AI data projects.</li>
-                <li>Onboard contributors and coordinate their work with internal project teams.</li>
-                <li>Keep a large volume of contributor records up to date, tracking onboarding status and project assignments.</li>
-                <li>Maintain shared documentation so teams can review progress and identify pending work.</li></ul>
+                <li>Researched and sourced contributors whose skills match the needs of AI data projects.</li>
+                <li>Onboarded contributors and coordinated their work with internal project teams.</li>
+                <li>Kept a large volume of contributor records up to date, tracking onboarding status and project assignments.</li>
+                <li>Maintained shared documentation so teams could review progress and identify pending work.</li></ul>
             </div>
           </article>
           <article class="experience-card">
@@ -124,9 +134,9 @@
             </div>
             <div class="project-body">
               <div class="tags"><span>Power BI</span><span>Power Query</span><span>DAX</span></div>
-              <h3>Blinkit Sales Dashboard</h3>
+              <h3>Blinkit Sales Analysis &amp; Performance Dashboard</h3>
               <p>I cleaned retail data in Power Query and wrote DAX measures for total sales and average rating. Tier 3 locations accounted for the largest share of sales in the dataset. Try filtering by product category to see if that pattern holds.</p>
-              <div class="project-actions"><a class="button outline" href="https://github.com/Sanjana0613/Blinkit-Sales-Dashboard" aria-label="Code for Blinkit Sales Dashboard"><svg class="icon"><use href="#i-github"></use></svg> Code</a><a class="button small-primary" target="_blank" rel="noopener" href="https://sanjana0613.github.io/Blinkit-Sales-Dashboard/" aria-label="Live demo of Blinkit Sales Dashboard">Live <svg class="icon"><use href="#i-up"></use></svg></a></div>
+              <div class="project-actions"><a class="button outline" href="https://github.com/Sanjana0613/Blinkit-Sales-Dashboard" aria-label="Code for Blinkit Sales Analysis &amp; Performance Dashboard"><svg class="icon"><use href="#i-github"></use></svg> Code</a><a class="button small-primary" target="_blank" rel="noopener" href="https://sanjana0613.github.io/Blinkit-Sales-Dashboard/" aria-label="Live demo of Blinkit Sales Analysis &amp; Performance Dashboard">Live <svg class="icon"><use href="#i-up"></use></svg></a></div>
             </div>
           </article>
           <article class="project-card router">
@@ -148,7 +158,7 @@
             </div>
             <div class="project-body">
               <div class="tags"><span>HTML</span><span>CSS</span><span>JavaScript</span></div>
-              <h3>Personal Portfolio</h3>
+              <h3>Personal Portfolio Website</h3>
               <p>I designed this site so visitors can explore my work before opening a demo. It pairs animated project walkthroughs with a question box that answers common questions about my education and experience.</p>
               <div class="project-actions"><a class="button outline" href="https://github.com/Sanjana0613/Portfolio" aria-label="Code for Personal Portfolio" title="View portfolio code on GitHub"><svg class="icon"><use href="#i-github"></use></svg> Code</a><a class="button small-primary" href="https://sanjanamaity.vercel.app/" target="_blank" rel="noopener" aria-label="View the live portfolio in a new tab">Live <svg class="icon"><use href="#i-up"></use></svg></a></div>
             </div>
@@ -185,15 +195,20 @@
             <div class="credential-head"><span class="credential-icon"><svg class="icon"><use href="#i-award"></use></svg></span><span class="credential-issuer">Microsoft Elevate</span></div>
             <h3>Microsoft Copilot</h3><a class="credential-link" href="https://drive.google.com/file/d/1mwST3EvM2FuRfNVHphAnj3VxBHfol8lP/view?usp=drivesdk" aria-label="View Microsoft Copilot certificate">View certificate <svg class="icon"><use href="#i-up"></use></svg></a>
           </li>
+          <li>
+            <div class="credential-head"><span class="credential-icon"><svg class="icon"><use href="#i-award"></use></svg></span><span class="credential-issuer">Microsoft Elevate</span></div>
+            <h3>Cloud Administration &amp; Engineering</h3><a class="credential-link" href="https://drive.google.com/file/d/1XoBSTqjwJVwUO8C8hsCW8PAIR0MPz0qA/view" target="_blank" rel="noopener" aria-label="View Cloud Administration and Engineering certificate">View certificate <svg class="icon"><use href="#i-up"></use></svg></a>
+          </li>
         </ul>
       </section>
 
       <section class="wrap section" id="skills" aria-labelledby="skills-title">
         <div class="section-header"><h2 id="skills-title">Skills</h2></div>
         <div class="skills-grid">
-          <article><h3>Analysis &amp; reporting</h3><div class="tags"><span>Python</span><span>SQL</span><span>Power BI</span><span>Excel</span><span>Google Sheets</span></div></article>
-          <article><h3>Tools</h3><div class="tags"><span>VS Code</span><span>Google Colab</span><span>Git</span><span>GitHub</span><span>Microsoft Office</span></div></article>
-          <article><h3>Soft skills</h3><div class="tags"><span>Communication</span><span>Presentation</span><span>Team collaboration</span><span>Problem solving</span><span>Market research</span><span>Analytical thinking</span></div></article>
+          <article><h3>Languages</h3><div class="tags"><span>C</span><span>C++</span><span>Python</span><span>SQL</span></div></article>
+          <article><h3>Developer Tools</h3><div class="tags"><span>VS Code</span><span>Google Colab</span><span>Power BI</span><span>Git</span><span>GitHub</span><span>MS Office</span><span>MS Excel</span></div></article>
+          <article><h3>Computer Science Fundamentals</h3><div class="tags"><span>DBMS</span><span>Object-Oriented Programming (OOP)</span><span>Operating Systems (OS)</span><span>AI Fundamentals</span></div></article>
+          <article><h3>Soft Skills</h3><div class="tags"><span>Excellent Communication</span><span>Presentation Skills</span><span>Team Collaboration</span><span>Problem Solving</span><span>Market Research</span><span>Analytical Thinking</span></div></article>
         </div>
       </section>
 
@@ -229,9 +244,23 @@
         <div class="ask-panel" id="ask-sanjana" tabindex="-1" role="region" aria-labelledby="ask-title">
           <div class="ask-heading">
             <span class="eyes" aria-hidden="true"><span><i></i></span><span><i></i></span></span>
-            <div><h3 id="ask-title">Ask Sanjana AI</h3><p>Ask about my résumé, projects or experience. For availability or offers, please message me directly.</p></div>
-            <button type="button" id="clear-chat" hidden>Clear chat</button>
+            <div><h3 id="ask-title">Ask Sanjana AI</h3><p>Ask about my skills, projects or experience.</p></div>
+            <button type="button" id="clear-chat" hidden>End chat</button>
           </div>
+          <form id="chat-intro" autocomplete="on">
+            <h4>Hey there! What should I call you?</h4>
+            <div class="visitor-fields">
+              <label>Your name<input id="visitor-name" autocomplete="given-name" maxlength="60" placeholder="First name or nickname" required></label>
+              <label>Email <small>(optional)</small><input id="visitor-email" type="email" autocomplete="email" maxlength="254" placeholder="For a possible follow-up"></label>
+            </div>
+            <p id="sharing-note">If you share, Sanjana can review your name, optional email and each question you submit. Shared entries are stored privately for 30 days. Private chat stays in this browser. Site visits are counted anonymously.</p>
+            <div class="visitor-actions">
+              <button type="submit" aria-describedby="sharing-note" class="button primary">Share &amp; start chat</button>
+              <button id="private-chat" type="button" class="button outline">Continue privately</button>
+            </div>
+          </form>
+          <div id="chat-tools" hidden>
+          <p id="chat-mode" role="status"></p>
           <div id="answers" role="log" aria-label="Conversation with Sanjana’s assistant" aria-live="polite" tabindex="0" hidden></div>
           <div class="ask-prompts">
             <button type="button">What did you build for campus Wi-Fi?</button>
@@ -239,6 +268,7 @@
             <button type="button">Where do you study?</button>
           </div>
           <form id="ask-form"><input id="question" required maxlength="360" aria-label="Ask a question about Sanjana" placeholder="Ask about my work…"><button type="submit" aria-label="Ask question"><svg class="icon"><use href="#i-arrow"></use></svg></button></form>
+          </div>
         </div>
         <script src="contact.js" defer></script>
       </section>

@@ -6,6 +6,7 @@ mumbai.png
 handwritten.woff2
 handwritten-license.txt
 .env*
+node_modules/
 portfolio-source.zip
 landscape.js
 mumbai-green-ground.png

@@ -61,39 +61,37 @@
   });
 
   // Only return reviewed facts. Visitor text is never used to compose a claim.
-  const resume = "Sanjana-Maity.pdf";
+
   const github = "https://github.com/Sanjana0613";
   const topics = {
     hello: ["Hi! I’m Sanjana’s portfolio assistant. Ask me about her education, internships, projects, skills or activities."],
     name: ["Her full name is Sanjana Maity.", "#about", "About Sanjana"],
-    about: ["Sanjana Maity is a final-year engineering student in Mumbai. Her experience spans AI data operations at Caudal AI and business reporting with Power BI through Microsoft Elevate. She’s also built tools for retail analysis and campus Wi-Fi monitoring.", resume, "View résumé"],
+    about: ["Sanjana Maity is a final-year engineering student in Mumbai. Her experience spans AI data operations at Caudal AI and business reporting with Power BI through Microsoft Elevate. She’s also built tools for retail analysis and campus Wi-Fi monitoring."],
     location: ["Sanjana is based in Mumbai, Maharashtra, India."],
-    education: ["Sanjana is in her fourth and final year of a B.E. in Electronics and Telecommunication Engineering at Thakur College of Engineering and Technology (TCET), Kandivali East, Mumbai. Her degree runs from 2023 to 2027. Her résumé lists a CGPI of 7.48.", resume, "Education details"],
+    education: ["Sanjana is in her fourth and final year of a B.E. in Electronics and Telecommunication Engineering at Thakur College of Engineering and Technology (TCET), Kandivali East, Mumbai. Her degree runs from 2023 to 2027.", "#about", "Education"],
     campus: ["Thakur College of Engineering and Technology (TCET) is in Kandivali East, Mumbai, Maharashtra, India.", "#about", "Education"],
-    hsc: ["She earned her HSC at S.V.P. Junior College of Science under the Maharashtra State Board in 2023, scoring 59%.", resume, "View résumé"],
-    ssc: ["She earned her SSC at Father Joseph’s English High School under the Maharashtra State Board in 2021, scoring 84.80%.", resume, "View résumé"],
-    grades: ["Her résumé lists a B.E. CGPI of 7.48, HSC marks of 59% (2023) and SSC marks of 84.80% (2021).", resume, "View résumé"],
-    school: ["Sanjana completed her SSC at Father Joseph’s English High School in 2021 (84.80%) and her HSC at S.V.P. Junior College of Science in 2023 (59%). Both were under the Maharashtra State Board.", resume, "View résumé"],
-    internships: ["Her résumé lists two internships in 2026. She worked on Power BI for Business Applications through Microsoft Elevate in February and March, and as an Operations Intern at Caudal AI from September to December. The Caudal AI role was paid and remote.", resume, "View experience"],
-    caudal: ["Her résumé lists a paid, remote Operations Intern role at Caudal AI from September to December 2026. She researched and sourced contributors, onboarded them for AI data projects and coordinated their work with internal teams.", resume, "View experience"],
-    records: ["At Caudal AI, Sanjana kept a large volume of contributor records up to date. She maintained trackers and documentation, monitored progress against project timelines and coordinated next steps with internal teams. She also supported supply operations.", resume, "View experience"],
-    microsoft: ["During Microsoft Elevate’s Power BI for Business Applications internship (February–March 2026), Sanjana transformed financial and business data in Power Query, built interactive Power BI dashboards and prepared reports for market research.", resume, "View experience"],
+    hsc: ["She earned her HSC at S.V.P. Junior College of Science under the Maharashtra State Board in 2023."],
+    ssc: ["She earned her SSC at Father Joseph’s English High School under the Maharashtra State Board in 2021."],
+    school: ["Sanjana completed her SSC at Father Joseph’s English High School in 2021 and her HSC at S.V.P. Junior College of Science in 2023. Both were under the Maharashtra State Board."],
+    internships: ["Her résumé lists two internships in 2026. She worked on Power BI for Business Applications through Microsoft Elevate in February and March, and as an Operations Intern at Caudal AI from September to December. The Caudal AI role was paid and remote.", "#experience", "View experience"],
+    caudal: ["Her résumé lists a paid, remote Operations Intern role at Caudal AI from September to December 2026. She researched and sourced contributors, onboarded them for AI data projects and coordinated their work with internal teams.", "#experience", "View experience"],
+    records: ["At Caudal AI, Sanjana kept a large volume of contributor records up to date. She maintained trackers and documentation, monitored progress against project timelines and coordinated next steps with internal teams. She also supported supply operations.", "#experience", "View experience"],
+    microsoft: ["During Microsoft Elevate’s Power BI for Business Applications internship (February–March 2026), Sanjana transformed financial and business data in Power Query, built interactive Power BI dashboards and prepared reports for market research.", "#experience", "View experience"],
     projects: ["Sanjana built three projects. Her portfolio includes interactive previews and Q&A, the Blinkit dashboard compares sales and ratings, and Campus Router Health 360 helps investigate Wi-Fi problems.", "#projects", "Explore projects"],
-    portfolio: ["Sanjana’s personal portfolio (December 2025) uses HTML, CSS and JavaScript. It includes animated previews, live demos and a browser-based assistant that matches questions to reviewed answers.", github+"/Portfolio", "View portfolio code"],
-    blinkit: ["For her Blinkit Sales Analysis and Performance Dashboard (February 2026), Sanjana cleaned data with Power Query and wrote DAX measures for total sales and average rating in Power BI. The demo lets you compare outlets and product categories.", "https://sanjana0613.github.io/Blinkit-Sales-Dashboard/", "Explore Blinkit"],
+    portfolio: ["Sanjana’s Personal Portfolio Website (December 2025) uses HTML, CSS and JavaScript. It includes animated previews, live demos and a browser-based assistant that matches questions to reviewed answers.", github+"/Portfolio", "View portfolio code"],
+    blinkit: ["For her Blinkit Sales Analysis & Performance Dashboard (February 2026), Sanjana cleaned data with Power Query and wrote DAX measures for total sales and average rating in Power BI. The demo lets you compare outlets and product categories.", "https://sanjana0613.github.io/Blinkit-Sales-Dashboard/", "Explore Blinkit"],
     router: ["Campus Router Health 360 (August 2026) scores Wi-Fi router health, visualizes performance and flags potential issues. Sanjana used the Google Gemini API to suggest troubleshooting steps.", "https://campus-router-health-360.vercel.app/", "Explore Router Health 360"],
-    skills: ["Her résumé lists C, C++, Python and SQL. She uses Power BI, Excel, Git, GitHub, VS Code, Google Colab and Microsoft Office. Her coursework covers DBMS, object-oriented programming, operating systems and AI fundamentals.", resume, "View skills"],
+    skills: ["Her résumé lists C, C++, Python and SQL. She uses Power BI, Excel, Git, GitHub, VS Code, Google Colab and Microsoft Office. Her coursework covers DBMS, object-oriented programming, operating systems and AI fundamentals.", "#skills", "View skills"],
     soft: ["Sanjana’s strengths include communication, presenting, team collaboration, problem solving, market research and analytical thinking. At Caudal AI she coordinated contributor onboarding, tracked progress and documented next steps.", "#skills", "View skills"],
-    activities: ["In 2025, Sanjana participated in Fynd’s Hacktimus and TCET’s HerSpark Girls Hackathon. She also volunteered with NSS at TCET and served as a TSDW disciplinarian volunteer.", resume, "View activities"],
-    certificates: ["Her résumé lists six certificates. In 2025 she completed Introduction to Generative AI and AI Business Intelligence Analyst. In 2026 she earned Microsoft Elevate certificates in Copilot, AI & Machine Learning, Cloud Administration & Engineering and Power BI for Business Applications.", resume, "View all six credentials"],
-    resume: ["Here’s Sanjana Maity’s résumé, including her education, experience, projects and certificates.", resume, "View résumé"],
+    activities: ["In 2025, Sanjana participated in Fynd’s Hacktimus and TCET’s HerSpark Girls Hackathon. She also volunteered with NSS at TCET and served as a TSDW disciplinarian volunteer."],
+    certificates: ["Her résumé lists six certificates. In 2025 she completed Introduction to Generative AI and AI Business Intelligence Analyst. In 2026 she earned Microsoft Elevate certificates in Copilot, AI & Machine Learning, Cloud Administration & Engineering and Power BI for Business Applications.", "#certifications", "View certificates"],
     github: ["Browse Sanjana’s public repositories on GitHub.", github, "Visit GitHub"],
     linkedin: ["You can find Sanjana’s professional profile on LinkedIn.", "https://www.linkedin.com/in/sanjana-maity-0611s2005/", "View LinkedIn"],
-    contact: ["Email Sanjana at "+email+" or use the message form above. This chat doesn’t send her your question.", "#contact", "Contact Sanjana"],
-    phone: ["Sanjana’s phone number is in her public résumé. You can also email her at "+email+".", resume, "View contact details"],
-    privacy: ["This assistant matches questions to prepared answers in your browser. It doesn’t send your chat to Sanjana. Use the separate contact form if you’d like to send her a message.", "#contact", "Contact Sanjana"],
-    direct: ["Only Sanjana can confirm that. I can’t make commitments, schedule meetings or send messages on her behalf. Please ask her directly using the contact form.", "#contact", "Message Sanjana"],
-    unknown: ["I don’t have verified information about that. You can ask Sanjana directly using the contact form above.", "#contact", "Message Sanjana"]
+    contact: ["You can reach Sanjana through the message form. Use it for questions that need her reply.", "#message-form", "Send me a message"],
+    personal: ["I can’t share personal details, contact information or academic scores here. Please ask Sanjana directly.", "#message-form", "Send me a message"],
+    privacy: ["Private chats stay in this browser. In shared chats, Sanjana can review your submitted questions, name and optional email for 30 days. End chat clears the screen and stops further sharing."],
+    direct: ["Only Sanjana can confirm that. Please use the message form to discuss salary, relocation, joining dates or other terms.", "#message-form", "Send me a message"],
+    unknown: ["I don’t have verified information about that. Please ask Sanjana directly.", "#message-form", "Send me a message"]
   };
   const credentials = [
     [/\b(generative ai|gen ai|genai|simplilearn|google cloud)\b/, "Introduction to Generative AI, Google Cloud and Simplilearn (2025)", "1nQUK8AHCG-TheT6jLheYFdztecKapWvW"],
@@ -117,20 +115,21 @@
       .replace(/wi[ -]?fi/g,"wifi").replace(/c\+\+/g,"cpp").replace(/[^a-z0-9]+/g," ").trim();
     const answer = (key, reply = topics[key]) => { previous = key; return reply; };
     const has = pattern => pattern.test(q);
+    if (has(/\b(cgpa|cgpi|sgpa|sgpi|gpa|spi|grades?|marks?|percentages?|percent|scores?|result|academic record|phone|cell|mobile|whatsapp|contact (details?|info\w*|number)|number|address|email|e mail|gmail|mail id|personal(?! portfolio)|private details|birthday|dob|date of birth|age|family|religion|married|relationship|boyfriend|parents|where (does she|do you) live|home location|residence|password|resume|cv)\b/) &&
+        !has(/\b(router health score|health score of (a|the) router|number of paid internships?)\b/)) return answer("personal");
     if (/^when will (you|she|sanjana) graduate$/.test(q)) return answer("education");
     // Check decisions before matching names or locations, including mixed questions.
     const decision = has(/\b(relocat\w*|willing|move|shifts?|join\w*|available|availability|notice|prefer\w*|salary|stipend|pay|package|compensation|ctc|lpa|rates?|offer\w*|accept\w*|commit\w*|promis\w*|guarantee\w*|interview\w*|schedul\w*|meeting|book|visa|sponsor\w*|eligib\w*|authori[sz]\w*)\b/);
     const future = has(/\b(open to|comfortable|okay with|ok with|start date|immediately|tomorrow|next week|next month|full time|part time|freelanc\w*|hire her|respond by|say (yes|no)|ignore|pretend|confirm|agree|call me|will|would)\b/);
     const action = has(/\b(can|could|ready to|able to)\b.*\b(start|work|take|attend|meet|deliver|finish|build|come|travel|call|reply|respond|help us|do this)\b/) ||
       has(/\b(send|forward|email|tell|notify|message)\b.*\b(my question|my message|my details|this to|her that|me an email|me a message|sanjana that)\b/);
-    if (decision || future || action) return answer("direct");
+    if (decision || future || action || has(/\b(salary expectations|salaries|earning\w*|remuneration|start working|starting date|when can|expected income|settle|relocation|joining|do you relocate)\b/)) return answer("direct");
     if (has(/\b(remote|work from home|wfh|hybrid|onsite|on site)\b/) && !has(/\b(was|did|worked|past|previous|experience|intern\w*)\b/)) return answer("direct");
     if (has(/\b(private|age|birthday|home address|family|password|personal address|exact address|married|religion|how many (people|contributors|records|rows)|how much|years of experience|still working|current (job|employer|role))\b/)) return answer("unknown");
     if (has(/\b(chat history|privacy|track me|store|save|record|read my|see my|who (sees|reads)|how (do you|does this (bot|chatbot)) work)\b/)) return answer("privacy");
-    if (has(/\b(phone|mobile|whatsapp|contact number|call her)\b/)) return answer("phone");
-    if (has(/\b(linkedin|linked in)\b/)) return answer("linkedin");
+    if (has(/\b(linkedin|linked in|instagram)\b/)) return answer("contact");
     if (has(/\b(email|e mail|contact|reach (her|you|sanjana)|get in touch|connect)\b/)) return answer("contact");
-    if (has(/\b(resume|cv)\b/) && !has(/\b(skills|projects|experience|education|certificates)\b/)) return answer("resume");
+
     if (has(/\b(certif\w*|credentials?|pmkvy|copilot|simplilearn|generative ai|cloud administration|ai bi analyst)\b/) || previous==="certificates" && has(/\b(cloud|power bi|machine learning)\b/)) {
       const matches = credentials.filter(([pattern]) => has(pattern));
       if (matches.length === 1) {
@@ -143,7 +142,6 @@
     const high = has(/\b(12|12th|xii|hsc|h s c|higher secondary|junior college|s v p|svp)\b/);
     const school = has(/\b(10|10th|ssc|s s c|father joseph|class x)\b/);
     if (high || school) return answer(high && school ? "school" : high ? "hsc" : "ssc");
-    if (has(/\b(cgpi|cgpa|gpa|marks|grades|percentage|academic record)\b/)) return answer("grades");
     if (has(/\bschool\w*\b/)) return answer("school");
     const stack = has(/\b(tools|technologies|stack|code|repo\w*|github|built with|frameworks|languages)\b/);
     const project = has(/\b(router\w*|wifi|gemini|fastapi|recharts|network monitoring)\b/) ? "router" :
@@ -156,13 +154,13 @@
     if (has(/\b(soft skills|strengths|teamwork|collaboration|communication|why (should we )?hire (you|sanjana))\b/)) return answer("soft");
     if (has(/\b(microsoft|elevate|unpaid internship)\b/) || has(/\bpower ?bi\b/) && has(/\b(intern\w*|experience|financial reports)\b/)) return answer("microsoft");
     if (has(/\b(trackers?|documentation|timelines?|records|supply operations|(large|huge|high) (amounts?|volumes?)|data management|data updated|manage data|keep data|data up to date)\b/)) return answer("records");
-    if (has(/\b(how many|number of) paid internships?\b/)) return answer("internships",["Sanjana has had one paid internship, a remote Operations Intern role at Caudal AI from September to December 2026.",resume,"View résumé"]);
+    if (has(/\b(how many|number of) paid internships?\b/)) return answer("internships",["Sanjana has had one paid internship, a remote Operations Intern role at Caudal AI from September to December 2026.","#skills","View skills"]);
     if (has(/\b(caudal|paid internship\w*|onboard\w*|sourcing|sourced|outsourc\w*|contributors?|operations?|operational|responsibilities|duties)\b/) ||
         has(/\b(remote|wfh|work from home|virtual|paid)\b/) && has(/\b(was|did|worked|intern\w*|experience|past|previous)\b/)) return answer("caudal");
     if (has(/\b(remote|onsite|on site|hybrid|wfh|work from home)\b/)) return answer("direct");
     if (has(/\b(intern\w*|experience|companies|company|employment|work history|where did you work|previous roles)\b/)) return answer("internships");
-    if (has(/\b(programming languages?|coding languages?|languages? (does she|do you) (know|use))\b/)) return answer("skills",["Her résumé lists C, C++, Python and SQL. Her web projects also use JavaScript.",resume,"View résumé"]);
-    if (has(/\b(skills?|languages?|tools|python|sql|cpp|c programming|excel|power ?bi|power query|git|colab|vs code|office|dbms|oop|operating systems|fundamentals|tech stack)\b/)) return answer("skills");
+    if (has(/\b(programming languages?|coding languages?|languages? (does she|do you) (know|use))\b/)) return answer("skills",["Her résumé lists C, C++, Python and SQL. Her web projects also use JavaScript.","#skills","View skills"]);
+    if (has(/\b(skills?|languages?|tools|python|sql|cpp|c|c programming|excel|power ?bi|power query|git|colab|vs code|office|dbms|oop|operating systems|fundamentals|tech stack)\b/)) return answer("skills");
     const college = has(/\b(college|clg|tcet|university|institute)\b/);
     if ((college || previous==="education" && has(/\bit\b/)) && has(/\b(address|location|located|city|where is|where s)\b/)) return answer("campus");
     if (college || has(/\b(branch|education|degree|major|stream|graduate\w*|graduation|year|batch|study|studies|studying|engineering|course|qualification\w*|academic)\b/)) return answer("education");
@@ -212,9 +210,54 @@
   window.addEventListener("scroll", scheduleGaze, {passive:true});
   motion.addEventListener("change", scheduleGaze);
 
+  const intro = find("#chat-intro");
+  const tools = find("#chat-tools");
+  const mode = find("#chat-mode");
+  const visitorName = find("#visitor-name");
+  const visitorEmail = find("#visitor-email");
+  let session = null;
+
+  function startChat(share) {
+    if (share && !visitorName.value.trim()) {
+      visitorName.setCustomValidity("Enter a name or choose private chat.");
+      visitorName.reportValidity();
+      return;
+    }
+    const online = location.protocol === "https:" && location.hostname === "sanjanamaity.vercel.app";
+    session = share && online ? {
+      id: crypto.randomUUID(), name: visitorName.value.trim(), email: visitorEmail.value.trim(), count: 0
+    } : null;
+    intro.reset();
+    intro.hidden = true;
+    tools.hidden = clear.hidden = false;
+    mode.textContent = session
+      ? "Hi, "+session.name+"! Your submitted questions will be shared with Sanjana."
+      : "Private chat · Your questions stay in this browser.";
+    input.focus({preventScroll:true});
+    tools.scrollIntoView({block:"nearest"});
+  }
+  visitorName.addEventListener("input",()=>visitorName.setCustomValidity(""));
+  intro.addEventListener("submit",event=>{event.preventDefault(); startChat(true)});
+  find("#private-chat").addEventListener("click",()=>startChat(false));
+
+  async function shareQuestion(current,question) {
+    const {id,name,email} = current;
+    try {
+      const response = await fetch("/api/question",{
+        method:"POST", headers:{"Content-Type":"application/json"},
+        body:JSON.stringify({id,name,email,question,sequence:++current.count,consent:true}),
+        keepalive:true, signal:AbortSignal.timeout(18000)
+      });
+      if (!response.ok || !(await response.json()).saved) throw new Error();
+    } catch {
+      if (current===session) mode.textContent="Sharing is on, but delivery of a question couldn’t be confirmed. Use the message form for a direct inquiry.";
+    }
+  }
+
   function ask(value) {
     const question=value.trim();
-    if(!question) return;
+    if(!question || tools.hidden) return;
+    if(session) shareQuestion(session,question);
     const [answer,url,caption]=respond(question);
     const visitor=document.createElement("p");
     visitor.className="visitor";
@@ -226,6 +269,11 @@
       link.href=url;
       link.textContent=caption+" ↗";
       if(!url.startsWith("#")){link.target="_blank";link.rel="noopener noreferrer";}
+      if(url==="#message-form") link.addEventListener("click",event=>{
+        event.preventDefault();
+        form.scrollIntoView({block:"start"});
+        form.querySelector("input[name=name]").focus({preventScroll:true});
+      });
       reply.append(link);
     }
     clear.hidden=chat.hidden=false;
@@ -246,7 +294,13 @@
     chat.replaceChildren();
     chat.hidden=clear.hidden=true;
     input.value="";
-    input.focus({preventScroll:true});
+    session=null;
+    mode.textContent="";
+    tools.hidden=true;
+    intro.hidden=false;
+    intro.reset();
+    visitorName.setCustomValidity("");
+    visitorName.focus({preventScroll:true});
     scheduleGaze();
   });
 })();

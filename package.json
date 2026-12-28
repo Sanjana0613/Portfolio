@@ -1,0 +1,7 @@
+{
+  "name": "sanjana-portfolio",
+  "private": true,
+  "dependencies": {
+    "@vercel/blob": "3.0.1"
+  }
+}
