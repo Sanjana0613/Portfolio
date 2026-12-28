@@ -182,7 +182,7 @@ for (const card of document.querySelectorAll(".project-card")) {
 }
 
 
-const roles = ["Tech Enthusiast", "Problem Solver", "Data Analyst"];
+const roles = ["Tech Enthusiast", "Problem Solver"];
 const title = document.querySelector(".headline");
 let roleIndex = 0;
 setInterval(() => {
