@@ -68,7 +68,7 @@
     name: ["Her full name is Sanjana Maity.", "#about", "About Sanjana"],
     about: ["Sanjana Maity is a final-year engineering student in Mumbai. Her experience spans AI data operations at Caudal AI and business reporting with Power BI through Microsoft Elevate. She’s also built tools for retail analysis and campus Wi-Fi monitoring."],
     location: ["Sanjana is based in Mumbai, Maharashtra, India."],
-    education: ["Sanjana is in her fourth and final year of a B.E. in Electronics and Telecommunication Engineering at Thakur College of Engineering and Technology (TCET), Kandivali East, Mumbai. Her degree runs from 2023 to 2027.", "#about", "Education"],
+    education: ["Sanjana is in her final year of B.E. in Electronics and Telecommunication Engineering at Thakur College of Engineering and Technology (TCET), Kandivali East, Mumbai. Her degree runs from 2023 to 2027.", "#about", "Education"],
     campus: ["Thakur College of Engineering and Technology (TCET) is in Kandivali East, Mumbai, Maharashtra, India.", "#about", "Education"],
     hsc: ["She earned her HSC at S.V.P. Junior College of Science under the Maharashtra State Board in 2023."],
     ssc: ["She earned her SSC at Father Joseph’s English High School under the Maharashtra State Board in 2021."],
